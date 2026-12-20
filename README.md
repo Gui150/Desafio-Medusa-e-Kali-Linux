@@ -76,7 +76,10 @@ No teste web, usei o **DVWA** rodando no Metasploitable (`http://192.168.56`).
 Como a versão 2.3 do Medusa que veio no meu Kali deu aviso de método inválido (`Invalid method`) para formulários web e acabou dando falso positivo em todas as senhas, adaptei essa etapa usando o **Hydra** direto na página de login (`/dvwa/login.php`):
 
 ```bash
-hydra -L usuarios.txt -P senhas.txt 192.168.56.102 http-post-form "/dvwa/login.php:username=^USER^&password=^PASS^&Login=Login:Login failed"
+medusa -h 192.168.56.102 -U usuarios.txt -P senhas.txt -M http \
+-m PAGE: '/dvwa/login.php' \
+-m FORM: 'username=^USER^&password=^PASS^Login=Login' \
+-m 'FAIL=Login failed' -t 6
 ```
 
 O Hydra testou as 25 combinações e encontrou o login `admin` com a senha `password`.
