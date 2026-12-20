@@ -1,7 +1,4 @@
 # Desafio-Medusa-e-Kali-Linux
-Documentar e compartilhar um projeto prático utilizando Kali Linux e a ferramenta Medusa, em conjunto com ambientes vulneráveis (por exemplo, Metasploitable 2 e DVWA), para simular cenários de ataque de força bruta e exercitar medidas de prevenção.
-# Testes de Força Bruta no Kali Linux (Medusa e Hydra)
-
 Projeto prático feito para o desafio da DIO usando duas máquinas virtuais no VirtualBox para testar ataques de força bruta em serviços de rede e aplicação web.
 
 ## O que tem aqui
