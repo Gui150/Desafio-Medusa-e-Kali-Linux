@@ -11,7 +11,7 @@ Projeto prático feito para o desafio da DIO usando duas máquinas virtuais no V
 
 ## Como montei o laboratório
 
-Coloquei o **Kali Linux** e o **Metasploitable ** no VirtualBox usando rede **Host-Only**.
+Coloquei o **Kali Linux** e o **Metasploitable ** no VirtualBox usando rede **Host-Only** para fazer o isolamento da maquina da minha rede e tambem com que facilite a conexao do kali com o metasploitable.
 
 Antes de começar os ataques, rodei o Nmap para confirmar que as portas estavam abertas:
 
@@ -30,11 +30,11 @@ nmap -sV -p 21,22,80,139,445 192.168.56.102
 
 ---
 
-## Testes realizados
+## Primeiro Teste realizado
 
 ### 1. Força bruta no FTP
 
-Com a porta 21 aberta no Metasploitable, rodei o Medusa apontando para o módulo `ftp` usando as duas listas:
+Com as portas abertas no Metasploitable, rodei o Medusa apontando para o módulo `ftp` usando as duas wordlist:
 
 ```bash
 medusa -h 192.168.56.102 -U usuarios.txt -senhas.txt -M ftp -t 6
@@ -48,13 +48,7 @@ Depois do teste ele achou o usuário `msfadmin` e a senha `msfadmin`. Depois fiz
 
 ### 2. Enumeração e Password Spraying no SMB
 
-Aqui foi descobrir quais usuários existiam no compartilhamento SMB usando o `enum4linux`:
-
-```bash
-enum4linux -U 192.168.56.102 | grep "user:\["
-```
-
-Depois usei o Medusa com o módulo `smbnt` testando uma senha só (`-p msfadmin`) contra a lista de usuários:
+Aqui utilizando o Medusa com o módulo `smbnt` testando uma senha (`-p msfadmin`) contra a lista de (`usuarios.txt`) para ele descobrir qual o usuário correto:
 
 ```bash
 medusa -h 192.168.56.102 -U usuarios.txt -p msfadmin -M smbnt
@@ -70,8 +64,6 @@ Ele confirmou o acesso `msfadmin:msfadmin` no compartilhamento `ADMIN$`.
 
 No teste web, usei o **DVWA** rodando no Metasploitable (`http://192.168.56`).
 
-Como a versão 2.3 do Medusa que veio no meu Kali deu aviso de método inválido (`Invalid method`) para formulários web e acabou dando falso positivo em todas as senhas, adaptei essa etapa usando o **Hydra** direto na página de login (`/dvwa/login.php`):
-
 ```bash
 medusa -h 192.168.56.102 -U usuarios.txt -P senhas.txt -M http \
 -m PAGE: '/dvwa/login.php' \
@@ -79,7 +71,7 @@ medusa -h 192.168.56.102 -U usuarios.txt -P senhas.txt -M http \
 -m 'FAIL=Login failed' -t 6
 ```
 
-O Hydra testou as 14 combinações e encontrou o login `admin` com a senha `password`.
+O teste das 25 combinações de usuário e senha e encontrou 14 combinações de login para o site do dvwa.
 
 ![Teste DVWA](images/medusa_dvwa.png)
 
