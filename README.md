@@ -29,7 +29,7 @@ nmap -sV -p 21,22,80,139,445 192.168.56.102
 ## Listas de usuários e senhas
 
 - `usuarios.txt`: `admin`, `root`, `msfadmin`, `user`, `teste`
-- `senhas.txt`: `123456`, `password`, `admin`, `msfadmin`, `12345`
+- `senhas.txt`: `admin`,`123456`,`Welcome123`,`msfadmin`,`senha123`
 
 ---
 
