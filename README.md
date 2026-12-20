@@ -11,7 +11,7 @@ Projeto prático feito para o desafio da DIO usando duas máquinas virtuais no V
 
 ## Como montei o laboratório
 
-Coloquei o **Kali Linux** e o **Metasploitable ** no VirtualBox usando rede **Host-Only** para fazer o isolamento da maquina da minha rede e tambem com que facilite a conexao do kali com o metasploitable.
+Coloquei o **Kali Linux** e o **Metasploitable** no VirtualBox usando rede **Host-Only** para fazer o isolamento da maquina da minha rede e tambem com que facilite a conexao do kali com o metasploitable.
 
 Antes de começar os ataques, rodei o Nmap para confirmar que as portas estavam abertas:
 
