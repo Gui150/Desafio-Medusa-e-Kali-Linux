@@ -13,7 +13,7 @@ Projeto prático feito para o desafio da DIO usando duas máquinas virtuais no V
 
 Coloquei o **Kali Linux** e o **Metasploitable 2** no VirtualBox usando rede **Host-Only**.
 
-Antes de começar os ataques, rodei o Nmap para confirmar se as portas que eu ia testar estavam abertas:
+Antes de começar os ataques, rodei o Nmap para confirmar que as portas estavam abertas:
 
 ```bash
 nmap -sV -p 21,22,80,139,445 192.168.56.102
@@ -32,7 +32,7 @@ nmap -sV -p 21,22,80,139,445 192.168.56.102
 
 ## Testes realizados
 
-### 1. Força bruta no FTP (Porta 21)
+### 1. Força bruta no FTP
 
 Com a porta 21 aberta no Metasploitable, rodei o Medusa apontando para o módulo `ftp` usando as duas listas:
 
@@ -40,15 +40,15 @@ Com a porta 21 aberta no Metasploitable, rodei o Medusa apontando para o módulo
 medusa -h 192.168.56.102 -U usuarios.txt -senhas.txt -M ftp -t 6
 ```
 
-Ele achou o usuário `msfadmin` e a senha `msfadmin`. Depois entrei pelo comando `ftp 192.168.56.102` no próprio terminal para confirmar que o login funcionava mesmo.
+Depois do teste ele achou o usuário `msfadmin` e a senha `msfadmin`. Depois fiz a confirmação pelo comando `ftp 192.168.56.102` e realmente entrou.
 
 ![Teste FTP](images/medusa_ftp.png)
 
 ---
 
-### 2. Enumeração e Password Spraying no SMB (Porta 445)
+### 2. Enumeração e Password Spraying no SMB
 
-Aqui a ideia foi primeiro descobrir quais usuários existiam no compartilhamento SMB usando o `enum4linux`:
+Aqui foi descobrir quais usuários existiam no compartilhamento SMB usando o `enum4linux`:
 
 ```bash
 enum4linux -U 192.168.56.102 | grep "user:\["
@@ -66,7 +66,7 @@ Ele confirmou o acesso `msfadmin:msfadmin` no compartilhamento `ADMIN$`.
 
 ---
 
-### 3. Força bruta na tela de login do DVWA (Porta 80)
+### 3. Força bruta na tela de login do Site DVWA
 
 No teste web, usei o **DVWA** rodando no Metasploitable (`http://192.168.56`).
 
@@ -79,7 +79,7 @@ medusa -h 192.168.56.102 -U usuarios.txt -P senhas.txt -M http \
 -m 'FAIL=Login failed' -t 6
 ```
 
-O Hydra testou as 25 combinações e encontrou o login `admin` com a senha `password`.
+O Hydra testou as 14 combinações e encontrou o login `admin` com a senha `password`.
 
 ![Teste DVWA](images/medusa_dvwa.png)
 
