@@ -65,7 +65,7 @@ medusa -h 192.168.56.102 -U users.txt -p msfadmin -M smbnt
 
 Ele confirmou o acesso `msfadmin:msfadmin` no compartilhamento `ADMIN$`.
 
-![Teste SMB](images/medusa_smbnt.jpg)
+![Teste SMB](images/medusa_smbnt.png)
 
 ---
 
@@ -81,6 +81,6 @@ hydra -L usuarios.txt -P passwords.txt 192.168.56.102 http-post-form "/dvwa/logi
 
 O Hydra testou as 25 combinações e encontrou o login `admin` com a senha `password`.
 
-![Teste DVWA](images/medusa_dvwa.jpg)
+![Teste DVWA](images/medusa_dvwa.png)
 
 ---
